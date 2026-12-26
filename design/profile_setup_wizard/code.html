@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Setup — LifeCard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency-red': '#D32F2F',
+        'on-emergency-red': '#FFFFFF',
+        'emergency-red-container': '#FFEBEE',
+        'on-emergency-red-container': '#8E0000',
+        'success': '#1B7A43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0B3D1F',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EEF7',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#3B4B64',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF2F6',
+        'light-on-secondary-container': '#1E293B',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#0F1E36',
+        'light-surface': '#F4F6F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EEF2F6',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F1E36',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-error': '#D32F2F',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEBEE',
+        'light-on-error-container': '#8E0000',
+        'dark-primary': '#B8C7E6',
+        'dark-on-primary': '#223149',
+        'dark-primary-container': '#1B2B3F',
+        'dark-on-primary-container': '#D3E4FE',
+        'dark-secondary': '#C2C6D4',
+        'dark-on-secondary': '#2B303B',
+        'dark-secondary-container': '#1B2B3F',
+        'dark-on-secondary-container': '#D3E4FE',
+        'dark-background': '#0B1C30',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#0B1C30',
+        'dark-surface-container-lowest': '#102034',
+        'dark-surface-container-low': '#15263B',
+        'dark-surface-container': '#1B2B3F',
+        'dark-surface-container-high': '#26364A',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-variant': '#C5C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#38485D',
+        'dark-emergency-red': '#9E2F2F',
+        'dark-on-emergency-red': '#FFFFFF',
+        'dark-emergency-red-container': '#5C1D22',
+        'dark-on-emergency-red-container': '#FFDAD6',
+        'dark-emergency-red-hover': '#7D2222',
+        'dark-error': '#FFB3AC',
+        'dark-on-error': '#680008',
+        'dark-error-container': '#5C1D22',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#80D998',
+        'dark-on-success': '#00391A',
+        'dark-success-container': '#005228',
+        'dark-on-success-container': '#9BF6B2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header with Back & Progress Bar -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-3.5 sticky top-0 z-20 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <a href="../landing-mobile/LandingMobile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col items-center">
+          <span class="font-title text-title-lg text-light-on-surface">Create LifeCard</span>
+          <span id="step-counter" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Step 1 of 4 · Basics</span>
+        </div>
+        <span class="w-10" aria-hidden="true"></span>
+      </div>
+
+      <!-- 4-Step Progress Bar -->
+      <div class="grid grid-cols-4 gap-2" role="tablist" aria-label="Setup steps">
+        <button type="button" data-step="1" role="tab" aria-selected="true" class="step-tab h-2 rounded-full bg-light-primary transition-colors duration-state-change" aria-label="Step 1: Basics"></button>
+        <button type="button" data-step="2" role="tab" aria-selected="false" class="step-tab h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change" aria-label="Step 2: Allergies and conditions"></button>
+        <button type="button" data-step="3" role="tab" aria-selected="false" class="step-tab h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change" aria-label="Step 3: Medications"></button>
+        <button type="button" data-step="4" role="tab" aria-selected="false" class="step-tab h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change" aria-label="Step 4: Emergency contacts"></button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-6">
+      <!-- STEP 1: Basics -->
+      <section id="step-1" class="step-panel flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Basic identity</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-balance">Shown at the top when a responder scans your code.</p>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-4">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+            <input type="text" value="Clara Lindqvist" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Date of birth</span>
+            <input type="date" value="1989-04-14" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <!-- Blood type chips -->
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface">Blood type</span>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">A+</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">A-</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">B+</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">B-</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">AB+</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">AB-</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">O+</button>
+              <button type="button" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="blood-chip min-h-[44px] rounded-full bg-light-primary border border-light-primary text-light-on-primary font-label text-label-md">O-</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- STEP 2: Allergies & Conditions -->
+      <section id="step-2" class="step-panel flex flex-col gap-5" hidden>
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Allergies &amp; conditions</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Severe items are highlighted in red for paramedics.</p>
+        </div>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface">Allergies</span>
+            <div class="flex gap-2">
+              <input type="text" placeholder="Add allergy (e.g. Peanuts)" class="flex-1 min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+              <button type="button" class="min-h-[44px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-md">Add</button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <!-- COMPONENT: chip-input -->
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emergency-red-container text-on-emergency-red-container border border-emergency-red/20 font-label text-label-md">
+                <span data-design-text-token="label-md">Penicillin · Severe</span>
+                <button type="button" aria-label="Remove Penicillin" class="inline-flex items-center justify-center w-5 h-5 rounded-full">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </span>
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md">
+                <span data-design-text-token="label-md">Latex · Moderate</span>
+                <button type="button" aria-label="Remove Latex" class="inline-flex items-center justify-center w-5 h-5 rounded-full">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </span>
+            </div>
+          </div>
+
+          <div class="border-t border-light-outline-variant pt-4 flex flex-col gap-2">
+            <span class="font-label text-label-md text-light-on-surface">Medical conditions</span>
+            <div class="flex gap-2">
+              <input type="text" placeholder="Add condition (e.g. Epilepsy)" class="flex-1 min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+              <button type="button" class="min-h-[44px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-md">Add</button>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emergency-red-container text-on-emergency-red-container border border-emergency-red/20 font-label text-label-md">
+                <span data-design-text-token="label-md">Type 1 Diabetes · Critical</span>
+                <button type="button" aria-label="Remove Type 1 Diabetes" class="inline-flex items-center justify-center w-5 h-5 rounded-full">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </span>
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-md">
+                <span data-design-text-token="label-md">Asthma · Moderate</span>
+                <button type="button" aria-label="Remove Asthma" class="inline-flex items-center justify-center w-5 h-5 rounded-full">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                </button>
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- STEP 3: Medications -->
+      <section id="step-3" class="step-panel flex flex-col gap-5" hidden>
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Current medications</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Include dose and frequency to prevent drug interactions.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Medication name</span>
+              <input type="text" value="Insulin Lispro" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Dose</span>
+                <input type="text" value="10 units" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Frequency</span>
+                <input type="text" value="Before meals" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+              </label>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Medication name</span>
+              <input type="text" value="Albuterol Inhaler" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Dose</span>
+                <input type="text" value="90 mcg" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface">Frequency</span>
+                <input type="text" value="As needed" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+              </label>
+            </div>
+          </article>
+
+          <button type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add another medication</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Emergency Contacts & Language -->
+      <section id="step-4" class="step-panel flex flex-col gap-5" hidden>
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Emergency contacts</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Responders can tap to call directly from your card.</p>
+        </div>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface">Contact name</span>
+            <input type="text" value="Henrik Lindqvist" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Relation</span>
+              <input type="text" value="Spouse" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-light-on-surface">Phone</span>
+              <input type="tel" value="+1 (555) 234-8910" class="w-full min-h-[44px] px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums">
+            </label>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-2">
+          <span class="font-label text-label-md text-light-on-surface">Preferred language for responders</span>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Default language shown when your QR code is scanned.</p>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" class="min-h-[44px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md">English (EN)</button>
+            <button type="button" class="min-h-[44px] rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md">Deutsch (DE)</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-3.5 sticky bottom-0 flex items-center gap-3">
+      <button id="prev-btn" type="button" class="hidden min-h-[48px] px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg">
+        Back
+      </button>
+      <button id="next-btn" type="button" class="flex-1 min-h-[48px] px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+        Next: Allergies &amp; conditions
+      </button>
+      <a id="finish-btn" href="../dashboard-mobile/DashboardMobile.html" class="hidden flex-1 inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+        Encrypt &amp; generate QR code
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let current = 1;
+      const labels = [
+        'Step 1 of 4 · Basics',
+        'Step 2 of 4 · Allergies & conditions',
+        'Step 3 of 4 · Medications',
+        'Step 4 of 4 · Contacts & language'
+      ];
+      const nextLabels = [
+        'Next: Allergies & conditions',
+        'Next: Medications',
+        'Next: Emergency contacts',
+        ''
+      ];
+      function goTo(step) {
+        current = step;
+        document.getElementById('step-counter').textContent = labels[step - 1];
+        document.querySelectorAll('.step-panel').forEach(function (el, idx) {
+          if (idx + 1 === step) el.removeAttribute('hidden');
+          else el.setAttribute('hidden', '');
+        });
+        document.querySelectorAll('.step-tab').forEach(function (tab, idx) {
+          const active = idx + 1 <= step;
+          tab.setAttribute('aria-selected', idx + 1 === step ? 'true' : 'false');
+          tab.className = active
+            ? 'step-tab h-2 rounded-full bg-light-primary transition-colors duration-state-change'
+            : 'step-tab h-2 rounded-full bg-light-surface-container-high transition-colors duration-state-change';
+        });
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        if (step === 1) prevBtn.classList.add('hidden');
+        else prevBtn.classList.remove('hidden');
+        if (step === 4) {
+          nextBtn.classList.add('hidden');
+          finishBtn.classList.remove('hidden');
+        } else {
+          nextBtn.classList.remove('hidden');
+          finishBtn.classList.add('hidden');
+          nextBtn.textContent = nextLabels[step - 1];
+        }
+      }
+      document.getElementById('next-btn').addEventListener('click', function () {
+        if (current < 4) goTo(current + 1);
+      });
+      document.getElementById('prev-btn').addEventListener('click', function () {
+        if (current > 1) goTo(current - 1);
+      });
+      document.querySelectorAll('.step-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          goTo(Number(tab.getAttribute('data-step')));
+        });
+      });
+      document.querySelectorAll('.blood-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.blood-chip').forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.className = 'blood-chip min-h-[44px] rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md';
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = 'blood-chip min-h-[44px] rounded-full bg-light-primary border border-light-primary text-light-on-primary font-label text-label-md';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

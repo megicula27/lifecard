@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — LifeCard (Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency-red': '#D32F2F',
+        'on-emergency-red': '#FFFFFF',
+        'emergency-red-container': '#FFEBEE',
+        'on-emergency-red-container': '#8E0000',
+        'success': '#1B7A43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0B3D1F',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EEF7',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#3B4B64',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF2F6',
+        'light-on-secondary-container': '#1E293B',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#0F1E36',
+        'light-surface': '#F4F6F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EEF2F6',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F1E36',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-error': '#D32F2F',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEBEE',
+        'light-on-error-container': '#8E0000',
+        'dark-primary': '#B8C7E6',
+        'dark-on-primary': '#223149',
+        'dark-primary-container': '#1B2B3F',
+        'dark-on-primary-container': '#D3E4FE',
+        'dark-secondary': '#C2C6D4',
+        'dark-on-secondary': '#2B303B',
+        'dark-secondary-container': '#1B2B3F',
+        'dark-on-secondary-container': '#D3E4FE',
+        'dark-background': '#0B1C30',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#0B1C30',
+        'dark-surface-container-lowest': '#102034',
+        'dark-surface-container-low': '#15263B',
+        'dark-surface-container': '#1B2B3F',
+        'dark-surface-container-high': '#26364A',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-variant': '#C5C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#38485D',
+        'dark-emergency-red': '#9E2F2F',
+        'dark-on-emergency-red': '#FFFFFF',
+        'dark-emergency-red-container': '#5C1D22',
+        'dark-on-emergency-red-container': '#FFDAD6',
+        'dark-emergency-red-hover': '#7D2222',
+        'dark-error': '#FFB3AC',
+        'dark-on-error': '#680008',
+        'dark-error-container': '#5C1D22',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#80D998',
+        'dark-on-success': '#00391A',
+        'dark-success-container': '#005228',
+        'dark-on-success-container': '#9BF6B2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Shell Header -->
+    <header class="bg-dark-surface-container-lowest border-b border-dark-outline-variant px-page-margin py-3.5 sticky top-0 z-20">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-emergency-red text-dark-on-emergency-red">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">medical_services</span>
+          </span>
+          <span class="font-headline text-title-lg text-dark-on-surface">LifeCard</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-md text-dark-on-surface">
+          <span>Clara · O-</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <h1 class="font-headline text-headline-md text-dark-on-surface">Settings</h1>
+
+      <!-- Multiple Profiles Section -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface">Profiles</h2>
+          <a href="../profile-wizard-dark/ProfileWizardDark.html" class="inline-flex items-center gap-1 font-label text-label-md text-dark-primary hover:underline">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add profile</span>
+          </a>
+        </div>
+
+        <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg divide-y divide-dark-outline-variant">
+          <a href="../dashboard-mobile-dark/DashboardMobileDark.html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-dark-surface-container-low">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-primary-container text-dark-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-dark-on-surface">Clara Lindqvist (Self)</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant">Blood Type O- · Active</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-dark-success-container text-dark-on-success-container font-label text-label-sm">Active</span>
+          </a>
+
+          <a href="../profile-wizard-dark/ProfileWizardDark.html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-dark-surface-container-low">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">child_care</span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-dark-on-surface">Leo Lindqvist (Child)</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant">Blood Type A+ · Peanut allergy</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../profile-wizard-dark/ProfileWizardDark.html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-dark-surface-container-low">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">elderly</span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-dark-on-surface">Astrid Lindqvist (Parent)</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant">Blood Type O+ · Pacemaker</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../profile-wizard-dark/ProfileWizardDark.html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-dark-surface-container-low">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pets</span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-dark-on-surface">Milo (Pet)</p>
+                <p class="font-label text-label-sm text-dark-on-surface-variant">Golden Retriever · Vet ID</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Security & PIN -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-headline text-headline-sm text-dark-on-surface">Privacy &amp; data</h2>
+        <div class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-dark-on-surface">PIN for full medical history</span>
+              <span class="font-label text-label-md text-dark-on-surface-variant">Require a 4-digit PIN before showing extended notes.</span>
+            </div>
+            <button id="pin-switch" type="button" role="switch" aria-checked="true" aria-label="PIN for full medical history" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-dark-primary p-0.5 transition-colors duration-state-change">
+              <span id="pin-thumb" class="inline-block h-6 w-6 rounded-full bg-dark-on-primary shadow-sm translate-x-5 transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <div class="border-t border-dark-outline-variant pt-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-label-md text-dark-on-surface-variant">Current PIN</span>
+              <span class="font-mono text-mono-md text-dark-on-surface tracking-widest px-3 py-1 rounded-md bg-dark-surface-container" aria-label="PIN set">••••</span>
+            </div>
+            <button type="button" class="px-3 py-1.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-primary font-label text-label-sm hover:bg-dark-surface-container transition-colors duration-state-change">
+              Change PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Data Export -->
+        <button type="button" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-3 hover:bg-dark-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">file_download</span>
+            <div class="text-left">
+              <p class="font-label text-label-lg text-dark-on-surface">Export encrypted backup</p>
+              <p class="font-label text-label-sm text-dark-on-surface-variant text-balance">Download all profiles as an encrypted JSON file</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Danger Zone: Delete Account -->
+      <section class="pt-2">
+        <!-- COMPONENT: button-destructive-dark -->
+        <button data-component-id="button-destructive-dark" data-component-type="button" data-component-variant="destructive" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-gutter-lg py-3 rounded-md bg-dark-emergency-red text-dark-on-emergency-red font-label text-label-lg hover:bg-dark-emergency-red-hover transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_forever</span>
+          <span data-design-text-token="label-lg">Delete account</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 bg-dark-surface-container-lowest border-t border-dark-outline-variant px-page-margin py-2 z-20" aria-label="Main navigation">
+      <div class="grid grid-cols-3 gap-2">
+        <a href="../dashboard-mobile-dark/DashboardMobileDark.html" class="flex flex-col items-center justify-center py-1.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_2</span>
+          <span>My Card</span>
+        </a>
+        <a href="../scan-log-dark/ScanLogDark.html" class="flex flex-col items-center justify-center py-1.5 rounded-md text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+          <span>Scan Log</span>
+        </a>
+        <a href="../settings-dark/SettingsDark.html" aria-current="page" class="flex flex-col items-center justify-center py-1.5 rounded-md text-dark-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const sw = document.getElementById('pin-switch');
+      const thumb = document.getElementById('pin-thumb');
+      sw.addEventListener('click', function () {
+        const isOn = sw.getAttribute('aria-checked') === 'true';
+        sw.setAttribute('aria-checked', isOn ? 'false' : 'true');
+        if (isOn) {
+          sw.classList.remove('bg-dark-primary');
+          sw.classList.add('bg-dark-surface-container-high');
+          thumb.classList.remove('translate-x-5', 'bg-dark-on-primary');
+          thumb.classList.add('translate-x-0', 'bg-dark-on-surface');
+        } else {
+          sw.classList.add('bg-dark-primary');
+          sw.classList.remove('bg-dark-surface-container-high');
+          thumb.classList.add('translate-x-5', 'bg-dark-on-primary');
+          thumb.classList.remove('translate-x-0', 'bg-dark-on-surface');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
