@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — LifeCard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency-red': '#D32F2F',
+        'on-emergency-red': '#FFFFFF',
+        'emergency-red-container': '#FFEBEE',
+        'on-emergency-red-container': '#8E0000',
+        'success': '#1B7A43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0B3D1F',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EEF7',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#3B4B64',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF2F6',
+        'light-on-secondary-container': '#1E293B',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#0F1E36',
+        'light-surface': '#F4F6F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EEF2F6',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F1E36',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-error': '#D32F2F',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEBEE',
+        'light-on-error-container': '#8E0000',
+        'dark-primary': '#B8C7E6',
+        'dark-on-primary': '#223149',
+        'dark-primary-container': '#1B2B3F',
+        'dark-on-primary-container': '#D3E4FE',
+        'dark-secondary': '#C2C6D4',
+        'dark-on-secondary': '#2B303B',
+        'dark-secondary-container': '#1B2B3F',
+        'dark-on-secondary-container': '#D3E4FE',
+        'dark-background': '#0B1C30',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#0B1C30',
+        'dark-surface-container-lowest': '#102034',
+        'dark-surface-container-low': '#15263B',
+        'dark-surface-container': '#1B2B3F',
+        'dark-surface-container-high': '#26364A',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-variant': '#C5C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#38485D',
+        'dark-emergency-red': '#9E2F2F',
+        'dark-on-emergency-red': '#FFFFFF',
+        'dark-emergency-red-container': '#5C1D22',
+        'dark-on-emergency-red-container': '#FFDAD6',
+        'dark-emergency-red-hover': '#7D2222',
+        'dark-error': '#FFB3AC',
+        'dark-on-error': '#680008',
+        'dark-error-container': '#5C1D22',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#80D998',
+        'dark-on-success': '#00391A',
+        'dark-success-container': '#005228',
+        'dark-on-success-container': '#9BF6B2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between px-page-margin py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top bar with back & EN/DE switcher -->
+    <header class="flex items-center justify-between gap-4">
+      <a href="../landing-mobile/LandingMobile.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to home" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <!-- Language switcher (EN / DE) -->
+      <div class="inline-flex items-center rounded-full bg-light-surface-container p-1 border border-light-outline-variant" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="lang-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change" aria-pressed="true">EN</button>
+        <button type="button" data-lang="de" class="lang-btn px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change" aria-pressed="false">DE</button>
+      </div>
+    </header>
+
+    <!-- Centered Auth Card -->
+    <main class="my-auto py-gutter-lg">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-6">
+        <div class="flex flex-col items-center text-center gap-3">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-light-primary-container text-light-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">passkey</span>
+          </span>
+          <h1 id="auth-title" class="font-headline text-headline-md text-light-on-surface text-balance">Sign in or create your LifeCard</h1>
+          <p id="auth-subtitle" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Use Face ID, Touch ID, or your device PIN to unlock your encrypted medical profile.
+          </p>
+        </div>
+
+        <!-- Single Passkey CTA -->
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../dashboard-mobile/DashboardMobile.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2.5 min-h-[52px] w-full px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">passkey</span>
+          <span id="auth-cta" data-design-text-token="label-lg">Continue with passkey</span>
+        </a>
+
+        <!-- Why no password is needed -->
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <div class="flex flex-col gap-1">
+            <h2 id="why-title" class="font-label text-label-md text-light-on-surface">Why no password is needed</h2>
+            <p id="why-body" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Your device creates a cryptographic passkey that unlocks your browser encryption key. There is no password to forget, leak, or phish.
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="text-center">
+      <p id="auth-footer" class="font-label text-label-sm text-light-on-surface-variant">
+        Encrypted in your browser. We can&#39;t read your data.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const copy = {
+        en: {
+          title: 'Sign in or create your LifeCard',
+          subtitle: 'Use Face ID, Touch ID, or your device PIN to unlock your encrypted medical profile.',
+          cta: 'Continue with passkey',
+          whyTitle: 'Why no password is needed',
+          whyBody: 'Your device creates a cryptographic passkey that unlocks your browser encryption key. There is no password to forget, leak, or phish.',
+          footer: "Encrypted in your browser. We can't read your data."
+        },
+        de: {
+          title: 'Anmelden oder LifeCard erstellen',
+          subtitle: 'Entsperren Sie Ihr verschlüsseltes Notfallprofil mit Face ID, Touch ID oder Geräte-PIN.',
+          cta: 'Mit Passkey fortfahren',
+          whyTitle: 'Warum kein Passwort nötig ist',
+          whyBody: 'Ihr Gerät erstellt einen kryptografischen Passkey für Ihren lokalen Schlüssel. Kein Passwort, das vergessen oder gestohlen werden kann.',
+          footer: 'Im Browser verschlüsselt. Wir können Ihre Daten nicht lesen.'
+        }
+      };
+      const btns = document.querySelectorAll('.lang-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const lang = btn.getAttribute('data-lang');
+          const c = copy[lang] || copy.en;
+          document.getElementById('auth-title').textContent = c.title;
+          document.getElementById('auth-subtitle').textContent = c.subtitle;
+          document.getElementById('auth-cta').textContent = c.cta;
+          document.getElementById('why-title').textContent = c.whyTitle;
+          document.getElementById('why-body').textContent = c.whyBody;
+          document.getElementById('auth-footer').textContent = c.footer;
+          btns.forEach(function (b) {
+            const active = b.getAttribute('data-lang') === lang;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'lang-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+              : 'lang-btn px-3 py-1 rounded-full text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

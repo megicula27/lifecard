@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeCard — Your medical info, when seconds matter</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emergency-red': '#D32F2F',
+        'on-emergency-red': '#FFFFFF',
+        'emergency-red-container': '#FFEBEE',
+        'on-emergency-red-container': '#8E0000',
+        'success': '#1B7A43',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#0B3D1F',
+        'light-primary': '#0F1E36',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E8EEF7',
+        'light-on-primary-container': '#0F1E36',
+        'light-secondary': '#3B4B64',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EEF2F6',
+        'light-on-secondary-container': '#1E293B',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#0F1E36',
+        'light-surface': '#F4F6F8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EEF2F6',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F1E36',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-error': '#D32F2F',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEBEE',
+        'light-on-error-container': '#8E0000',
+        'dark-primary': '#B8C7E6',
+        'dark-on-primary': '#223149',
+        'dark-primary-container': '#1B2B3F',
+        'dark-on-primary-container': '#D3E4FE',
+        'dark-secondary': '#C2C6D4',
+        'dark-on-secondary': '#2B303B',
+        'dark-secondary-container': '#1B2B3F',
+        'dark-on-secondary-container': '#D3E4FE',
+        'dark-background': '#0B1C30',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#0B1C30',
+        'dark-surface-container-lowest': '#102034',
+        'dark-surface-container-low': '#15263B',
+        'dark-surface-container': '#1B2B3F',
+        'dark-surface-container-high': '#26364A',
+        'dark-on-surface': '#EAF1FF',
+        'dark-on-surface-variant': '#C5C6CE',
+        'dark-outline': '#8F9098',
+        'dark-outline-variant': '#38485D',
+        'dark-emergency-red': '#9E2F2F',
+        'dark-on-emergency-red': '#FFFFFF',
+        'dark-emergency-red-container': '#5C1D22',
+        'dark-on-emergency-red-container': '#FFDAD6',
+        'dark-emergency-red-hover': '#7D2222',
+        'dark-error': '#FFB3AC',
+        'dark-on-error': '#680008',
+        'dark-error-container': '#5C1D22',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success': '#80D998',
+        'dark-on-success': '#00391A',
+        'dark-success-container': '#005228',
+        'dark-on-success-container': '#9BF6B2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Site Nav -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-3.5 sticky top-0 z-20">
+      <div class="flex items-center justify-between gap-3">
+        <a href="#" class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-emergency-red text-on-emergency-red">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">medical_services</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">LifeCard</span>
+        </a>
+        <a href="../auth-passkey/AuthPasskey.html" class="inline-flex items-center justify-center min-h-[40px] px-3.5 py-2 rounded-md bg-light-surface-container text-light-primary font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Sign in</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Hero Section -->
+      <section class="flex flex-col gap-4 pt-2">
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance">
+          Your medical info, when seconds matter
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+          Store your blood type, allergies, medications, and emergency contacts once. First responders scan your QR code without logging in.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col gap-3 pt-2">
+          <!-- COMPONENT: button-primary -->
+          <a href="../profile-wizard/ProfileWizard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Create my LifeCard</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="../auth-passkey/AuthPasskey.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-gutter-lg py-3 rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">passkey</span>
+            <span data-design-text-token="label-lg">Sign in with passkey</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Privacy Note -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3">
+        <span class="material-symbols-outlined text-[20px] text-success shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lock</span>
+        <p class="font-label text-label-md text-light-on-surface text-pretty">
+          Encrypted in your browser. We can&#39;t read your data.
+        </p>
+      </div>
+
+      <!-- 3-Step Explanation -->
+      <section class="flex flex-col gap-3">
+        <h2 class="font-headline text-headline-sm text-light-on-surface">How LifeCard works</h2>
+        <div class="grid grid-cols-1 gap-3">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3.5">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">1. Fill in</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Add your blood type, severe allergies, medications, and emergency contacts in two minutes.</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3.5">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">2. Get a QR code</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Save it to your phone lock screen, add it to Wallet, or print a sticker for your helmet or ID.</p>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-3.5">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-emergency-red-container text-on-emergency-red-container shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emergency</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">3. Responders scan it</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Paramedics see critical medical details immediately—no app, password, or login required.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="px-page-margin py-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="flex flex-col gap-2">
+        <p class="font-label text-label-md text-light-on-surface-variant">LifeCard · Zero-knowledge emergency medical ID</p>
+        <p class="font-label text-label-sm text-light-on-surface-variant">WCAG AA high-contrast · EN / DE supported</p>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
