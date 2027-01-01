@@ -68,6 +68,7 @@ const LAST = STEPS.length - 1;
 
 export function ProfileWizard() {
   const [step, setStep] = useState(0);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
@@ -93,14 +94,28 @@ export function ProfileWizard() {
     const parsed = profileSchema.safeParse(draft);
     if (!parsed.success) return;
     setBusy(true);
+    setSaveError(null);
     try {
       const cardId = newCardId();
       const cardKey = newCardKey();
       const sealed = await encryptSummary(cardKey, cardId, parsed.data);
+      const response = await fetch("/api/cards", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: cardId, summary: sealed }),
+      });
+      if (!response.ok) {
+        setSaveError("Could not save your card. Please try again.");
+        return;
+      }
       setResult({
         url: buildCardUrl(window.location.origin, cardId, cardKey),
         size: sealed.ct.length,
       });
+    } catch {
+      setSaveError(
+        "Could not save your card. Check your connection and try again.",
+      );
     } finally {
       setBusy(false);
     }
@@ -206,7 +221,11 @@ export function ProfileWizard() {
         )}
         {isReview && <StepReview draft={draft} goTo={goTo} />}
       </main>
-
+      {saveError && (
+        <p role="alert" className="px-4 pb-2 text-[13px] text-error">
+          {saveError}
+        </p>
+      )}
       <footer className="sticky bottom-0 flex gap-3 border-t border-outline-variant bg-surface-container-lowest p-4">
         <Button
           variant="secondary"
