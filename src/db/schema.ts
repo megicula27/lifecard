@@ -10,6 +10,9 @@ export const cardStatus = pgEnum("card_status", ["active", "revoked"]);
 
 export const cards = pgTable("cards", {
   id: text("id").primaryKey(), // 128-bit random ID, base64url
+  profileId: uuid("profile_id").references(() => profiles.id, {
+    onDelete: "cascade",
+  }),
   status: cardStatus("status").notNull().default("active"),
   summaryIv: text("summary_iv").notNull(),
   summaryCt: text("summary_ct").notNull(),
@@ -58,4 +61,29 @@ export const challenges = pgTable("challenges", {
   challenge: text("challenge").notNull(),
   pendingUserId: uuid("pending_user_id"),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+});
+export const keyMaterial = pgTable("key_material", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  // Master key, wrapped by the recovery key in the browser
+  recoverySalt: text("recovery_salt").notNull(),
+  recoveryIv: text("recovery_iv").notNull(),
+  recoveryCt: text("recovery_ct").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export const profiles = pgTable("profiles", {
+  id: uuid("id").primaryKey(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  // Card key, wrapped by the master key in the browser
+  wrappedCardKeyIv: text("wrapped_card_key_iv").notNull(),
+  wrappedCardKeyCt: text("wrapped_card_key_ct").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });

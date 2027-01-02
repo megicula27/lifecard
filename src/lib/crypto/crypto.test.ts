@@ -9,6 +9,8 @@ import {
   newCardId,
   newCardKey,
   parseCardUrl,
+  unwrapCardKey,
+  wrapCardKey,
 } from "./card";
 import { fromBase64Url, randomBytes, toBase64Url, utf8 } from "./encoding";
 import { generateRecoveryKey, unwrapMasterKey, wrapMasterKey } from "./keys";
@@ -167,5 +169,25 @@ describe("recovery key", () => {
     await expect(
       unwrapMasterKey(wrapped, generateRecoveryKey()),
     ).rejects.toThrow();
+  });
+});
+
+describe("card key wrapping", () => {
+  it("restores the card key with the master key", async () => {
+    const master = await importAesKey(randomBytes(32));
+    const id = newCardId();
+    const cardKey = newCardKey();
+    const wrapped = await wrapCardKey(master, id, cardKey);
+    expect(await unwrapCardKey(master, id, wrapped)).toEqual(cardKey);
+  });
+
+  it("fails with another master key or another card ID", async () => {
+    const master = await importAesKey(randomBytes(32));
+    const id = newCardId();
+    const wrapped = await wrapCardKey(master, id, newCardKey());
+    await expect(
+      unwrapCardKey(await importAesKey(randomBytes(32)), id, wrapped),
+    ).rejects.toThrow();
+    await expect(unwrapCardKey(master, newCardId(), wrapped)).rejects.toThrow();
   });
 });

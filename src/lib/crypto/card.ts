@@ -1,4 +1,11 @@
-import { importAesKey, openJson, sealJson, type Sealed } from "./aes";
+import {
+  importAesKey,
+  open,
+  openJson,
+  seal,
+  sealJson,
+  type Sealed,
+} from "./aes";
 import {
   fromBase64Url,
   randomBytes,
@@ -23,7 +30,7 @@ function decodeSealed(t: SealedText): Sealed {
 }
 
 /** Binds ciphertext to one card and one purpose, so blobs cannot be swapped. */
-function aad(cardId: string, purpose: "summary" | "full"): Bytes {
+function aad(cardId: string, purpose: "summary" | "full" | "cardkey"): Bytes {
   return utf8(`lifecard/v${FORMAT_VERSION}/${cardId}/${purpose}`);
 }
 
@@ -99,4 +106,20 @@ export function parseCardUrl(url: string): { cardId: string; cardKey: Bytes } {
   const cardKey = fromBase64Url(keyText);
   if (cardKey.length !== 32) throw new Error("Invalid card key");
   return { cardId: match[1], cardKey };
+}
+/** The card key, wrapped by the account's master key, so the owner can reopen the card later. */
+export async function wrapCardKey(
+  master: CryptoKey,
+  cardId: string,
+  cardKey: Bytes,
+): Promise<SealedText> {
+  return encodeSealed(await seal(master, cardKey, aad(cardId, "cardkey")));
+}
+
+export async function unwrapCardKey(
+  master: CryptoKey,
+  cardId: string,
+  wrapped: SealedText,
+): Promise<Bytes> {
+  return open(master, decodeSealed(wrapped), aad(cardId, "cardkey"));
 }
