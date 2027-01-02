@@ -8,6 +8,13 @@
       "when": 1798828920410,
       "tag": "0000_gigantic_gorgon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798855155405,
+      "tag": "0001_curvy_blacklash",
+      "breakpoints": true
     }
   ]
 }
