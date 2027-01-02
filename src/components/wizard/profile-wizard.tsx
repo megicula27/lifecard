@@ -30,6 +30,8 @@ import {
   StepMedications,
   StepReview,
 } from "./steps";
+import { wrapCardKey } from "@/lib/crypto/card";
+import { loadMasterKey } from "@/lib/keys/device-store";
 
 const STEPS = [
   {
@@ -96,14 +98,26 @@ export function ProfileWizard() {
     setBusy(true);
     setSaveError(null);
     try {
+      const master = await loadMasterKey();
+      if (!master) {
+        setSaveError(
+          "This device has no encryption key yet. Sign out, sign in again and enter your recovery key.",
+        );
+        return;
+      }
       const cardId = newCardId();
       const cardKey = newCardKey();
       const sealed = await encryptSummary(cardKey, cardId, parsed.data);
+      const wrappedCardKey = await wrapCardKey(master, cardId, cardKey);
       const response = await fetch("/api/cards", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: cardId, summary: sealed }),
+        body: JSON.stringify({ id: cardId, summary: sealed, wrappedCardKey }),
       });
+      if (response.status === 401) {
+        setSaveError("You are signed out. Please sign in again.");
+        return;
+      }
       if (!response.ok) {
         setSaveError("Could not save your card. Please try again.");
         return;

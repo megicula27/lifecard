@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { cardIdSchema, createCardSchema } from "./card-payload";
+import {
+  cardIdSchema,
+  createCardSchema,
+  wrappedMasterSchema,
+} from "./card-payload";
 
 const id = "Ou5r941szneHKo086ALzVQ";
-const valid = { id, summary: { iv: "AAAAAAAAAAAAAAAA", ct: "abc_def-123" } };
+const wrappedCardKey = { iv: "AAAAAAAAAAAAAAAA", ct: "A".repeat(64) };
+const valid = {
+  id,
+  summary: { iv: "AAAAAAAAAAAAAAAA", ct: "abc_def-123" },
+  wrappedCardKey,
+};
 
 describe("card payload", () => {
   it("accepts a valid payload", () => {
@@ -37,5 +46,20 @@ describe("card payload", () => {
   it("validates card IDs", () => {
     expect(cardIdSchema.safeParse(id).success).toBe(true);
     expect(cardIdSchema.safeParse("../etc/passwd").success).toBe(false);
+  });
+  it("requires the wrapped card key", () => {
+    expect(
+      createCardSchema.safeParse({ id, summary: valid.summary }).success,
+    ).toBe(false);
+  });
+
+  it("validates the wrapped master key", () => {
+    expect(
+      wrappedMasterSchema.safeParse({ ...wrappedCardKey, salt: "A".repeat(22) })
+        .success,
+    ).toBe(true);
+    expect(
+      wrappedMasterSchema.safeParse({ ...wrappedCardKey, salt: "x" }).success,
+    ).toBe(false);
   });
 });

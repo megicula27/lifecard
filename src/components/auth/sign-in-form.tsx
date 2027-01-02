@@ -11,6 +11,9 @@ import {
 import { Fingerprint, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { createAccountKeys, hasDeviceKey } from "@/lib/keys/account-keys";
+import { RecoveryKeyScreen } from "./recovery-key-screen";
+import { RestoreKeyScreen } from "./restore-key-screen";
 
 async function postJson<T>(url: string, body?: unknown): Promise<T> {
   const response = await fetch(url, {
@@ -21,9 +24,14 @@ async function postJson<T>(url: string, body?: unknown): Promise<T> {
   if (!response.ok) throw new Error(String(response.status));
   return response.json() as Promise<T>;
 }
+type Screen =
+  | { name: "form" }
+  | { name: "recovery"; recoveryKey: string }
+  | { name: "restore" };
 
 export function SignInForm() {
   const router = useRouter();
+  const [screen, setScreen] = useState<Screen>({ name: "form" });
   const [busy, setBusy] = useState<"signin" | "signup" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,14 +45,16 @@ export function SignInForm() {
         );
         const credential = await startRegistration({ optionsJSON: options });
         await postJson("/api/auth/register/verify", credential);
-        router.push("/setup");
+        const { recoveryKey } = await createAccountKeys();
+        setScreen({ name: "recovery", recoveryKey });
       } else {
         const options = await postJson<PublicKeyCredentialRequestOptionsJSON>(
           "/api/auth/login/options",
         );
         const credential = await startAuthentication({ optionsJSON: options });
         await postJson("/api/auth/login/verify", credential);
-        router.push("/card");
+        if (await hasDeviceKey()) router.push("/card");
+        else setScreen({ name: "restore" });
       }
     } catch (e) {
       setError(
@@ -57,7 +67,20 @@ export function SignInForm() {
     }
   }
 
+  if (screen.name === "recovery") {
+    return (
+      <RecoveryKeyScreen
+        recoveryKey={screen.recoveryKey}
+        onContinue={() => router.push("/setup")}
+      />
+    );
+  }
+  if (screen.name === "restore") {
+    return <RestoreKeyScreen onRestored={() => router.push("/card")} />;
+  }
+
   return (
+    // ...your existing JSX, unchanged
     <div className="space-y-4">
       <Card elevated className="space-y-5 text-center">
         <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary-container text-primary">
