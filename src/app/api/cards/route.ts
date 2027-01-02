@@ -1,4 +1,4 @@
-import { count, eq } from "drizzle-orm";
+import { and, asc, count, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { cards, profiles } from "@/db/schema";
 import { createCardSchema } from "@/lib/api/card-payload";
@@ -50,4 +50,30 @@ export async function POST(request: Request) {
     return Response.json({ error: "Card already exists" }, { status: 409 });
   }
   return Response.json({ id }, { status: 201 });
+}
+export async function GET() {
+  const userId = await getSessionUserId();
+  if (!userId)
+    return Response.json({ error: "Not signed in" }, { status: 401 });
+
+  const rows = await getDb()
+    .select({
+      cardId: cards.id,
+      wrappedIv: profiles.wrappedCardKeyIv,
+      wrappedCt: profiles.wrappedCardKeyCt,
+    })
+    .from(profiles)
+    .innerJoin(cards, eq(cards.profileId, profiles.id))
+    .where(and(eq(profiles.userId, userId), eq(cards.status, "active")))
+    .orderBy(asc(profiles.createdAt));
+
+  return Response.json(
+    {
+      cards: rows.map((r) => ({
+        cardId: r.cardId,
+        wrappedCardKey: { iv: r.wrappedIv, ct: r.wrappedCt },
+      })),
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }

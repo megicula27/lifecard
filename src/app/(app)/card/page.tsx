@@ -1,3 +1,5 @@
-export default function Page() {
-  return <h1 className="text-3xl font-bold">My LifeCard</h1>;
+import { MyCards } from "@/components/card/my-cards";
+
+export default function CardPage() {
+  return <MyCards />;
 }
